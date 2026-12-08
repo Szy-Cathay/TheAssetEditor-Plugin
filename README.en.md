@@ -9,8 +9,9 @@ External folder plugins developed and maintained for [TheAssetEditor](https://gi
 
 ## Plugins
 
-- **AE Appearance `0.1.0`**: Reversible modern WPF appearance plugin for AssetEditor featuring Slate Dark, Paper Light, and Follow AE presets, 5 accent colors, 3 density levels, and font scaling across MainWindow, Kitbasher, animation, 3D/visual, document/audio/music editors, and common standalone dialogs — with live preview and one-click restore to the native UI.
-  - [English README](ae-appearance/README.en.md) · [中文说明](ae-appearance/README.md) · [Technical Handbook (ZH)](ae-appearance/TECHNICAL.md) · [GitHub Release Download](https://github.com/Szy-Cathay/TheAssetEditor-Plugin/releases/tag/ae-appearance-v0.1.0) · [Release ZIP in Repo](ae-appearance/packages/ae-appearance-0.1.0.zip)
+- **BetterUI `0.1.1` (formerly AE Appearance — migrated to its standalone repository & submitted to the official plugin list)**: Reversible modern WPF appearance plugin for AssetEditor featuring Charcoal Dark, Paper Light, and Follow AE presets, 5 accent colors, 3 density levels, and font scaling across MainWindow, Kitbasher, animation, 3D/visual, document/audio/music editors, and common standalone dialogs — with live preview and one-click restore to the native UI.
+  - **Standalone Repository (Recommended)**: [Szy-Cathay/TheAssetEditor-Plugin-BetterUI](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-BetterUI) · [Latest Release `v0.1.1`](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-BetterUI/releases/tag/v0.1.1) · [Official Plugin List PR #3](https://github.com/TheAssetEditorGroup/TheAssetEditor-Plugins/pull/3)
+  - Legacy Archive (`AE Appearance 0.1.0`): [English README](ae-appearance/README.en.md) · [中文说明](ae-appearance/README.md) · [Technical Handbook (ZH)](ae-appearance/TECHNICAL.md) · [Legacy GitHub Release](https://github.com/Szy-Cathay/TheAssetEditor-Plugin/releases/tag/ae-appearance-v0.1.0) · [Legacy ZIP in Repo](ae-appearance/packages/ae-appearance-0.1.0.zip)
 
 ## Installation & Rollback
 

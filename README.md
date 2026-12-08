@@ -5,12 +5,14 @@
 AssetEditor 的外部文件夹插件开发与维护仓库。
 
 > [!IMPORTANT]
-> **当前需自行源码构建宿主。** AssetEditor 上游尚未发布支持外部文件夹插件的官方 Release。请使用 [`donkeyProgramming/TheAssetEditor`](https://github.com/donkeyProgramming/TheAssetEditor) 的 `master` 分支源码提交 `c63224676a92675812b85cc13dbc3a8c180d9319` 构建 AE `0.79.0`（`net10.0-windows`）。待上游发布含外部文件夹插件加载器的官方 Release 后，请按各插件兼容性记录选用对应版本。 · [官方 Releases](https://github.com/donkeyProgramming/TheAssetEditor/releases)
+> **当前交付按插件选用源码构建的宿主。** AE Appearance 与 Blender Controls 使用不同的宿主提交，两个构建均显示 `0.79.0`（`net10.0-windows`）。请先核对插件说明与完整宿主提交。 [宿主基线](PROGRESS.md#asseteditor-宿主基线) · [官方 Releases](https://github.com/donkeyProgramming/TheAssetEditor/releases)
 
 ## 插件索引
 
-- **AE Appearance `0.1.0`**：为 AssetEditor 提供中性炭黑／清爽纸白／跟随 AE 三套主题、五种强调色、三档密度与字号缩放，覆盖主窗口、Kitbasher、动画、3D 与可视化、文档、音频、音乐编辑器及常用独立弹窗，支持实时预览与一键恢复原生界面。
-  - [中文说明](ae-appearance/README.md) · [English README](ae-appearance/README.en.md) · [技术手册](ae-appearance/TECHNICAL.md) · [GitHub Release 下载](https://github.com/Szy-Cathay/TheAssetEditor-Plugin/releases/tag/ae-appearance-v0.1.0) · [仓库内正式 ZIP](ae-appearance/packages/ae-appearance-0.1.0.zip)
+- **BetterUI `0.1.1`（原 AE Appearance，已迁移至独立仓库并申请上架官方插件市场）**：为 AssetEditor 提供中性炭黑／清爽纸白／跟随 AE 三套主题、五种强调色、三档密度与字号缩放，覆盖主窗口、Kitbasher、动画、3D 与可视化、文档、音频、音乐编辑器及常用独立弹窗，支持实时预览与一键恢复原生界面。
+  - **独立维护仓库（推荐）**：[Szy-Cathay/TheAssetEditor-Plugin-BetterUI](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-BetterUI) · [最新 Release `v0.1.1`](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-BetterUI/releases/tag/v0.1.1) · [官方插件市场收录 PR #3](https://github.com/TheAssetEditorGroup/TheAssetEditor-Plugins/pull/3)
+  - 历史归档（`AE Appearance 0.1.0`）：[中文说明](ae-appearance/README.md) · [English README](ae-appearance/README.en.md) · [技术手册](ae-appearance/TECHNICAL.md) · [历史 Release](https://github.com/Szy-Cathay/TheAssetEditor-Plugin/releases/tag/ae-appearance-v0.1.0) · [仓库内历史 ZIP](ae-appearance/packages/ae-appearance-0.1.0.zip)
+- **Blender Controls / Blender 式操作**为 Kitbash 视口提供 AECN 式导航和即时原生切换。Phase 1 测试包 `0.1.0-test.3` 已验收，待上游 PR 1、PR 2 及插件 Phase 2 完成后正式发布。 [插件说明](ae-blender-controls/README.md)
 
 ## 安装与回退
 

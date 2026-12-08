@@ -1,18 +1,20 @@
 # 项目进度
 
-> **当前需要从源码构建 AssetEditor。** 上游尚未发布带外部文件夹插件加载器的官方 Release。使用 `donkeyProgramming/TheAssetEditor` 的 `master` 提交 `c63224676a92675812b85cc13dbc3a8c180d9319` 构建 AE `0.79.0`／`net10.0-windows`；上游未来发布带加载器的 Release 后再验证其兼容性。 [上游源码](https://github.com/donkeyProgramming/TheAssetEditor) · [官方 Release](https://github.com/donkeyProgramming/TheAssetEditor/releases)
+> **按插件选择 AssetEditor 源码基线。** AE Appearance 使用含外部文件夹插件加载器的上游提交，Blender Controls 的 Phase 1 测试包依赖 PR 1 的导航接口。两个已验收宿主都显示 `0.79.0`，请按下表的完整提交区分。 [上游源码](https://github.com/donkeyProgramming/TheAssetEditor) · [官方 Release](https://github.com/donkeyProgramming/TheAssetEditor/releases)
 
 ## 插件索引
 
-- [AE Appearance](#ae-appearance) 对应 `ae-appearance`，当前正式构建 `0.1.0`。
+- [AE Appearance / BetterUI](#ae-appearance) 已更名为 **BetterUI**（`better-ui`）并迁移至独立公开仓库 [Szy-Cathay/TheAssetEditor-Plugin-BetterUI](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-BetterUI)，已发布 `v0.1.1` 并提交官方插件市场 [PR #3](https://github.com/TheAssetEditorGroup/TheAssetEditor-Plugins/pull/3)；本仓库保留 `ae-appearance` `0.1.0` 历史存档。
+- [Blender Controls / Blender 式操作](#ae-blender-controls) 对应 `ae-blender-controls`，Phase 1 测试包 `0.1.0-test.3` 已验收。
 
 ## AssetEditor 宿主基线
 
-| AE 版本 | 源码分支 | 验证提交 | 目标框架 |
-| --- | --- | --- | --- |
-| `0.79.0` | `master` | `c63224676a92675812b85cc13dbc3a8c180d9319` | `net10.0-windows`，WPF |
+| 插件 | AE 版本 | 源码分支 | 验证提交 | 目标框架 |
+| --- | --- | --- | --- | --- |
+| AE Appearance | `0.79.0` | `master` | `c63224676a92675812b85cc13dbc3a8c180d9319` | `net10.0-windows`，WPF |
+| Blender Controls Phase 1 | `0.79.0` | `codex/viewport-navigation-extension` | PR 1 `839a5ab1395e7e07f537f5882e3f25dc150f123c`，基于上游 `7a2d8056a60e6cc7c35b9db5896d3c112b140677` | `net10.0-windows`，WPF |
 
-官方 `v0.79` Release 对应标签提交 `4bde8101b20bdbbad268667020eaf1bd1d16e99d`，该标签的源码不含文件夹插件加载器。同为 `0.79.0` 的工作区构建使用上表较新的 `master` 基线。项目在 `.local/ae-host` 还原和构建。 `D:\Project\Szy-Cathay\TheAssetEditor` 作为只读资料。 [宿主构建、输入与校验](ae-appearance/TECHNICAL.md#依赖与本地重建)
+官方 `v0.79` Release 对应标签提交 `4bde8101b20bdbbad268667020eaf1bd1d16e99d`，该标签的源码尚未包含文件夹插件加载器。AE Appearance 在 `.local/ae-host` 还原并构建上表的 `master` 基线。Blender Controls 使用 PR 1 的预编译 Release 宿主。 `D:\Project\Szy-Cathay\TheAssetEditor` 作为只读输入。 [AE Appearance 重建](ae-appearance/TECHNICAL.md#依赖与本地重建) · [Blender Controls 重建](ae-blender-controls/TECHNICAL.md#依赖与本地重建)
 
 ## AE Appearance
 
@@ -36,14 +38,36 @@
 
 ### 待办
 
-正式包 `0.1.0` 已安装至 `%USERPROFILE%\AssetEditor\Plugins\ae-appearance\`（4 项文件与正式 ZIP 逐文件 SHA-256 一致），`test.1`–`test.16` 历史测试包已移入系统回收站，源码、文档与正式交付包已同步至公开 GitHub 仓库。下次启动源码构建的 AE 时可顺手在启动日志与 **设置 → 插件** 复核正式版 `0.1.0` 加载记录；待上游发布含外部文件夹插件加载器的正式 AE Release 后，按技术手册的升级清单复核兼容性。
+正式包 `0.1.0` 已安装至 `%USERPROFILE%\AssetEditor\Plugins\ae-appearance\`（4 项文件与正式 ZIP 逐文件 SHA-256 一致），`test.1`–`test.16` 历史测试包已移入系统回收站，源码、文档与正式交付包已同步至公开 GitHub 仓库。后续维护已迁移至基于官方模板的新独立仓库 [Szy-Cathay/TheAssetEditor-Plugin-BetterUI](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-BetterUI)（本地 `D:\Project\Szy-Cathay\TheAssetEditor-Plugin-BetterUI`，插件名 `BetterUI`、ID `better-ui`、程序集 `BetterUI.dll`、MIT 协议），已由 GitHub Actions 自动发布 [v0.1.1](https://github.com/Szy-Cathay/TheAssetEditor-Plugin-BetterUI/releases/tag/v0.1.1)（ZIP SHA-256 `1dfdc19bce229ce1920ef8533979ad760c5a3073fe377b8a992059d12069bad7`）并向官方插件市场提交 [PR #3](https://github.com/TheAssetEditorGroup/TheAssetEditor-Plugins/pull/3)，待 CR 批准运行检查并合并。本仓库仅保留 `0.1.0` 历史归档与回退材料。
 
 ### 接续入口
 
 [用户说明](ae-appearance/README.md) · [宿主输入与重建命令](ae-appearance/TECHNICAL.md#依赖与本地重建) · [宿主升级检查](ae-appearance/TECHNICAL.md#asseteditor-升级后的适配步骤) · [正式包记录](ae-appearance/TECHNICAL.md#正式版-010-发布与验收记录)
 
+## ae-blender-controls
+
+### 进度
+
+Phase 1 已完成，覆盖 Kitbash 视口的 AECN 式导航和实时开关。PR 1 已提交给 CR 审阅。当前交付物为 `packages/test/ae-blender-controls-0.1.0-test.3.zip`（相对于插件目录），ZIP SHA-256 为 `a73da2dc8c6633e9b637bc71a25fb01246d1bf820137a6f78fd0d1180d8d1b7f`。 [插件说明](ae-blender-controls/README.md) · [测试包记录](ae-blender-controls/TECHNICAL.md#phase-1-验收记录)
+
+### 验收结论
+
+- **静态核查**已回读 `0.1.0-test.3` 的 ZIP、清单和入口 DLL 产品版本，核对包内四个文件与 Release 输出逐项一致。
+- **离线验证**插件 Release 编译 0 警告、0 错误，45 项插件单元测试全部通过。PR 1 宿主 Release 构建的 5 个核心测试套件共 1,529 项全部通过。
+- **用户实机复测**PR 1 宿主配合 `0.1.0-test.3` 全部通过。核对了 `Ctrl+中键` 向上拉近、向下拉远，右上角轴球轻点即可完成视角过渡，设置弹窗跟随 AE 主题色，即时切回原生导航时画面不突跳，以及新视口采用 AECN 开场视角。 [分项验收](ae-blender-controls/TECHNICAL.md#phase-1-验收记录)
+
+### 待办
+
+1. 跟踪 PR 1 的 CI 与 CR 审阅意见。
+2. PR 1 合并后推进 PR 2 的 Kitbash 交互扩展接口和插件 Phase 2，覆盖 `G/R/S`、轴向锁定、数值输入、圈选、边选择及 `Tab` 模式切换。
+3. 两阶段完成后，按合并后的官方宿主基线转正重建、验包并发布。
+
+### 接续入口
+
+[宿主输入与重建命令](ae-blender-controls/TECHNICAL.md#依赖与本地重建) · [宿主升级后的适配](ae-blender-controls/TECHNICAL.md#asseteditor-升级后的适配步骤) · [验收版本与校验值](ae-blender-controls/TECHNICAL.md#phase-1-验收记录) · [Phase 2 接续](ae-blender-controls/TECHNICAL.md#phase-2-接续入口)
+
 ## 换设备接续
 
 1. 从本页插件索引找到对应入口，先核对宿主完整提交、目标框架和外部插件加载能力。
-2. 在新机器准备工作区内的宿主副本、NuGet 缓存或在线包源、MonoGame 内容工具及 D3D11 环境。按手册重建宿主、插件、测试和 renderer。
-3. 复用正式 ZIP 时先核对清单和两项 SHA-256。`.local/` 下的宿主输出和 QA 报告为本机产物，可从手册命令重建，实际验收路径和哈希以发布记录为准。 [重建与离屏验证](ae-appearance/TECHNICAL.md#依赖与本地重建)
+2. 在新机器准备对应宿主源码或已验证的 Release DLL、NuGet 缓存或包源，以及所需的 MonoGame 工具和 D3D11 环境。按各插件手册恢复构建和验证。 [AE Appearance](ae-appearance/TECHNICAL.md#依赖与本地重建) · [Blender Controls](ae-blender-controls/TECHNICAL.md#依赖与本地重建)
+3. 复用 ZIP 前核对清单和对应 SHA-256。`.local/` 与插件 `.build/` 内的宿主输出和 QA 数据为本机产物，验收版本、路径和哈希以各插件的记录为准。
