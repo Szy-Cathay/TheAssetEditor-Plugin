@@ -1,0 +1,13 @@
+<Project TreatAsLocalProperty="AssetEditorRoot">
+  <PropertyGroup>
+    <AssetEditorRoot Condition="'$(AssetEditorRoot)' == ''">$(MSBuildThisFileDirectory)..\..\.local\ae-host</AssetEditorRoot>
+    <AssetEditorRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '$(AssetEditorRoot)'))</AssetEditorRoot>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-2m69-gcr7-jv3q" />
+  </ItemGroup>
+  <ItemGroup Condition="!$(MSBuildProjectName.StartsWith('Test.'))">
+    <EmbeddedResource Include="Language_*.json" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,13 @@
+# .NET 构建、测试和本机设置
+bin/
+obj/
+TestResults/
+.vs/
+*.user
+*.suo
+/.local/
+
+# 插件原件、回退材料和临时包
+/*/backups/
+/*/packages/test/
+/*/packages/_staging/
